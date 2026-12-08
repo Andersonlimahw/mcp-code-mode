@@ -1,0 +1,20 @@
+{
+  "name": "mcp-code-mode",
+  "version": "0.1.0",
+  "description": "Code Mode MCP server for Notion, GitHub, Vercel, and Supabase. Four tools (list_apis, search, describe, execute) instead of one tool per endpoint: Grok searches compact API signatures, then runs one sandboxed Rhai script that chains the calls and returns only its final value. Runs locally over stdio with your own API tokens.",
+  "author": {
+    "name": "Anderson Lima",
+    "url": "https://lemon.dev.br"
+  },
+  "homepage": "https://github.com/Andersonlimahw/mcp-code-mode",
+  "repository": "https://github.com/Andersonlimahw/mcp-code-mode",
+  "license": "MIT",
+  "keywords": ["mcp-code-mode", "code mode mcp"],
+  "skills": ["./skill"],
+  "mcpServers": {
+    "mcp-code-mode": {
+      "type": "stdio",
+      "command": "mcp-code-mode"
+    }
+  }
+}
