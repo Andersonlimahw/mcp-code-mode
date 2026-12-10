@@ -52,6 +52,24 @@ Add to `~/.cursor/mcp.json`:
 }
 ```
 
+### Grok Build
+
+This repository is also a Grok Build plugin. `.grok-plugin/plugin.json` registers the `mcp-code-mode` stdio server and the `skill/` usage guide. Install the binary first, so `mcp-code-mode` is on your `PATH`, then install the plugin:
+
+```bash
+cargo install --path crates/mcp-code-mode
+grok plugin install https://github.com/Andersonlimahw/mcp-code-mode.git
+```
+
+The plugin stores no tokens. The server inherits the environment `grok` starts in, so export the tokens you need (see [environment variables](#environment-variables)) before you start it, then check the connection:
+
+```bash
+export NOTION_TOKEN=ntn_your_integration_token
+grok mcp list-tools mcp-code-mode
+```
+
+With no token set, the server exits at startup and Grok reports a failed handshake. The reason is in `~/.grok/logs/mcp/mcp-code-mode.stderr.log`.
+
 ## What it does
 
 The Notion pilot uses the public REST API version `2022-06-28`: search, page and block operations, and database operations. GitHub, Vercel, and Supabase use vendored OpenAPI descriptions. Each adapter uses bearer-token authentication. The Vercel `getProjects` binding accepts `from` continuation cursors; `pagination.next` can be passed to `from` or to `until` on the next call. Because `until` is a Rhai keyword, assign it through map indexing:
